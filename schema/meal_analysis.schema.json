@@ -1,0 +1,145 @@
+{
+  "$defs": {
+    "FoodItem": {
+      "description": "Bir yemek/içecek kaydı — değerler TEK BİRİM için.\n\nserving_label + serving_size_g bir birimi tanımlar (örn. \"1 adet\" = 150g).\ncalories_kcal/protein/carbs/fat/fiber TEK BİRİM için.\ndetected_count_hint: AI'nin görselde tespit ettiği adet (sadece ipucu).\nUI default değer 1 kullanır; kullanıcı adedi seçer, frontend çarpar.",
+      "properties": {
+        "name": {
+          "description": "Yemeğin adı (Türkçe)",
+          "title": "Name",
+          "type": "string"
+        },
+        "serving_label": {
+          "default": "1 porsiyon",
+          "description": "Birim etiketi (örn. '1 adet', '1 dilim', '1 kase', '100 g')",
+          "title": "Serving Label",
+          "type": "string"
+        },
+        "serving_size_g": {
+          "description": "Tek birimin gram ağırlığı (örn. 1 lahmacun = 150)",
+          "minimum": 0.0,
+          "title": "Serving Size G",
+          "type": "number"
+        },
+        "detected_count_hint": {
+          "default": 1.0,
+          "description": "Görselde tespit edilen adet (AI ipucu, UI default olarak kullanmaz)",
+          "minimum": 0.0,
+          "title": "Detected Count Hint",
+          "type": "number"
+        },
+        "calories_kcal": {
+          "description": "TEK BİRİM kalori (kcal)",
+          "minimum": 0.0,
+          "title": "Calories Kcal",
+          "type": "number"
+        },
+        "protein_g": {
+          "description": "TEK BİRİM protein (g)",
+          "minimum": 0.0,
+          "title": "Protein G",
+          "type": "number"
+        },
+        "carbs_g": {
+          "description": "TEK BİRİM karbonhidrat (g)",
+          "minimum": 0.0,
+          "title": "Carbs G",
+          "type": "number"
+        },
+        "fat_g": {
+          "description": "TEK BİRİM yağ (g)",
+          "minimum": 0.0,
+          "title": "Fat G",
+          "type": "number"
+        },
+        "fiber_g": {
+          "default": 0.0,
+          "description": "TEK BİRİM lif (g)",
+          "minimum": 0.0,
+          "title": "Fiber G",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "serving_size_g",
+        "calories_kcal",
+        "protein_g",
+        "carbs_g",
+        "fat_g"
+      ],
+      "title": "FoodItem",
+      "type": "object"
+    },
+    "MealTotals": {
+      "properties": {
+        "calories_kcal": {
+          "minimum": 0.0,
+          "title": "Calories Kcal",
+          "type": "number"
+        },
+        "protein_g": {
+          "minimum": 0.0,
+          "title": "Protein G",
+          "type": "number"
+        },
+        "carbs_g": {
+          "minimum": 0.0,
+          "title": "Carbs G",
+          "type": "number"
+        },
+        "fat_g": {
+          "minimum": 0.0,
+          "title": "Fat G",
+          "type": "number"
+        },
+        "fiber_g": {
+          "default": 0.0,
+          "minimum": 0.0,
+          "title": "Fiber G",
+          "type": "number"
+        }
+      },
+      "required": [
+        "calories_kcal",
+        "protein_g",
+        "carbs_g",
+        "fat_g"
+      ],
+      "title": "MealTotals",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "food_items": {
+      "items": {
+        "$ref": "#/$defs/FoodItem"
+      },
+      "title": "Food Items",
+      "type": "array"
+    },
+    "total": {
+      "$ref": "#/$defs/MealTotals"
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "food_items",
+    "total",
+    "confidence"
+  ],
+  "title": "MealAnalysis",
+  "type": "object"
+}

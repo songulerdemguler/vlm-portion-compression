@@ -1,0 +1,1 @@
+EK BİLGİ: Bu tabaktaki yiyeceklerin toplam ağırlığı tartılarak {mass_g} g olarak ölçülmüştür. Porsiyon tahminlerini bu toplam ağırlıkla tutarlı yap.

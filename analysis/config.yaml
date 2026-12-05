@@ -1,0 +1,145 @@
+dataset:
+  base_url: https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset
+  list_api: https://storage.googleapis.com/storage/v1/b/nutrition5k_dataset/o
+  split: depth_test_ids.txt
+  image: rgb.png
+  min_gt_kcal_for_mape: 10.0
+subset:
+  seed: 20261020
+  n_dishes: 100
+  repeats: 3
+full_repeats: 3
+krepeat:
+  seed: 20261025
+  n_dishes: 50
+  repeats: 10
+calibration:
+  split: depth_train_ids.txt
+  seed: 20261021
+  n_dishes: 300
+models:
+- id: gpt-5.4-mini
+  kind: cloud
+  provider: openai
+  role: main
+- id: gemini-2.5-flash
+  kind: cloud
+  provider: gemini
+  role: main
+- id: gemini-2.5-flash-lite
+  kind: cloud
+  provider: gemini
+  role: main
+- id: gemini-3.8-flash
+  kind: cloud
+  provider: gemini
+  role: main
+- id: gemini-3.5-flash-lite
+  kind: cloud
+  provider: gemini
+  role: main
+- id: gemini-3.5-flash-lite
+  label: gemini-3.5-flash-lite@8k
+  max_output_tokens: 8192
+  kind: cloud
+  provider: gemini
+  role: main
+- id: claude-opus-5-5
+  kind: cloud
+  provider: anthropic
+  role: main
+- id: gemma4:latest
+  kind: local
+  role: main
+- id: qwen3.5:9b
+  kind: local
+  role: main
+- id: minicpm-v4.5
+  kind: local
+  role: main
+- id: qwen3.5:4b
+  kind: local
+  role: main
+- id: gemma4:12b
+  kind: local
+  role: subset
+  subset_repeats: 1
+- id: gemma3:latest
+  kind: local
+  role: main
+- id: medgemma:4b
+  kind: local
+  role: subset
+  subset_repeats: 1
+prompts:
+  shared:
+    source: not_distributed
+    template: ../prompts/shared_prompt_template.md
+  minimal_en:
+    source: file
+    path: ../prompts/short_en.txt
+    role: subset
+  shared_mass:
+    source: not_distributed
+    template: ../prompts/shared_prompt_template.md
+    append_mass: ../prompts/mass_note_tr.txt
+  shared_en:
+    source: not_distributed
+    template: ../prompts/shared_prompt_template.md
+    role: variant
+prompt_variants:
+  prompts:
+  - shared_en
+  - minimal_en
+  fpb_per_cell: 1
+  omni_n: 100
+  omni_seed: 20261201
+generation:
+  temperature: 0.2
+  max_output_tokens: 2048
+  cloud_workers: 4
+  local_timeout_s: 600
+ollama:
+  url: http://localhost:11434/api/chat
+  num_ctx: 8192
+  think: false
+  version_at_runs: 0.33.0
+prices:
+  gpt-5.4-mini:
+  - 0.75
+  - 0.075
+  - 4.5
+  gemini-2.5-flash:
+  - 0.3
+  - 0.03
+  - 2.5
+  gemini-2.5-flash-lite:
+  - 0.1
+  - 0.01
+  - 0.4
+  gemini-3.5-flash-lite:
+  - 0.3
+  - 0.03
+  - 2.5
+  gemini-3.8-flash:
+  - 0.75
+  - 0.075
+  - 3.75
+  claude-opus-5-5:
+  - 4.0
+  - 0.2
+  - 20.0
+paper_models:
+- gemini-2.5-flash
+- gemini-2.5-flash-lite
+- gemini-3.8-flash
+- gemini-3.5-flash-lite@8k
+- claude-opus-5-5
+- gpt-5.4-mini
+- qwen3.5:9b
+- gemma3:latest
+- gemma4:latest
+evaluation:
+  bootstrap: 2000
+  ci: 0.95
+  target_mae_pct: 20.0

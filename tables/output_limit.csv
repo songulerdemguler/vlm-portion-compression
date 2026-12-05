@@ -1,0 +1,2 @@
+model_low,model_high,n_low,n_high,n_common,MAE_low_common,MAE_high_common,dMAE,dMAE_lo,dMAE_hi
+gemini-3.5-flash-lite,gemini-3.5-flash-lite@8k,294,505,293,81.15466023890785,85.11340784982934,3.9587476109215007,-3.0524361988054616,11.174673659556312
